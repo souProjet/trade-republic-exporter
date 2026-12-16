@@ -75,7 +75,7 @@ func Save(dir string, format Format, dialect Dialect, basename string, rows []ma
 	if err != nil {
 		return "", err
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 
 	if format == JSON {
 		err = writeJSON(f, rows)

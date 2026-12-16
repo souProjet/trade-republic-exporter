@@ -148,14 +148,14 @@ func (s *Store) Save() error {
 	if err != nil {
 		return err
 	}
-	defer os.Remove(tmp.Name())
+	defer func() { _ = os.Remove(tmp.Name()) }()
 
 	if err := tmp.Chmod(0o600); err != nil {
-		tmp.Close()
+		_ = tmp.Close()
 		return err
 	}
 	if _, err := s.file.WriteTo(tmp); err != nil {
-		tmp.Close()
+		_ = tmp.Close()
 		return fmt.Errorf("write %s: %w", s.path, err)
 	}
 	if err := tmp.Close(); err != nil {
@@ -280,7 +280,10 @@ func (s *Store) MigrateLegacy(legacyPath string) (*Migration, error) {
 		return nil, nil
 	}
 	if _, err := os.Stat(legacyPath); err != nil {
-		return nil, nil
+		if errors.Is(err, os.ErrNotExist) {
+			return nil, nil
+		}
+		return nil, err
 	}
 	legacy, err := ini.Load(legacyPath)
 	if err != nil {

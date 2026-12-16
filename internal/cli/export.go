@@ -215,7 +215,7 @@ func printResult(w io.Writer, res tui.Result) {
 	for _, msg := range res.Warnings {
 		warn(w, msg)
 	}
-	fmt.Fprintln(w)
+	_, _ = fmt.Fprintln(w)
 }
 
 func datasetNames() []string {

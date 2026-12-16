@@ -256,3 +256,25 @@ func TestMigrateLegacyIgnoresUnrelatedFiles(t *testing.T) {
 		t.Errorf("MigrateLegacy = %+v, %v; want nil, nil", m, err)
 	}
 }
+
+func TestExampleConfigIsValid(t *testing.T) {
+	keyring.MockInit()
+	t.Setenv(EnvPhoneNumber, "")
+	t.Setenv(EnvPIN, "")
+	t.Setenv(EnvDeviceInfo, "")
+
+	s, err := Open(filepath.Join("..", "..", "config.example.ini"))
+	if err != nil {
+		t.Fatalf("Open config.example.ini: %v", err)
+	}
+	settings, err := s.Settings()
+	if err != nil {
+		t.Fatalf("config.example.ini has invalid settings: %v", err)
+	}
+	if settings.PIN != "" {
+		t.Error("config.example.ini must not include a PIN")
+	}
+	if settings.PhoneNumber == "" {
+		t.Error("config.example.ini should include an example phone number")
+	}
+}

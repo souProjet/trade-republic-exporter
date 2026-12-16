@@ -25,6 +25,8 @@ linters:
     rules:
       - path: _test\.go
         linters: [errcheck]
+      - path: internal/i18n/fr\.go
+        linters: [misspell]
 
 formatters:
   enable:

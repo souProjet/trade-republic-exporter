@@ -87,7 +87,8 @@ func readToken(ctx context.Context, t *chromedp.Target) (string, error) {
 	const script = `(window.AWSWafIntegration && window.AWSWafIntegration.getToken && window.AWSWafIntegration.getToken()) || ""`
 	token, err := chromedp.Evaluate[string](script)(ctx, t)
 	if err != nil {
-		return "", nil
+		// Fallback script is best-effort; caller reports a missing token.
+		return "", nil //nolint:nilerr
 	}
 	return token, nil
 }

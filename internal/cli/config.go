@@ -87,7 +87,7 @@ override both: %s, %s, %s.`, config.EnvPhoneNumber, config.EnvPIN, config.EnvDev
 				if k.Kind == config.KindSecret {
 					return errors.New(i18n.T("the PIN is never printed; tr-export config show tells whether it is set"))
 				}
-				fmt.Fprintln(cmd.OutOrStdout(), store.Resolve(k.Name).Value)
+				_, _ = fmt.Fprintln(cmd.OutOrStdout(), store.Resolve(k.Name).Value)
 				return nil
 			},
 		},
@@ -132,7 +132,7 @@ or pipe it in with "-" as the value.`),
 				if err != nil {
 					return err
 				}
-				fmt.Fprintln(cmd.OutOrStdout(), store.Path())
+				_, _ = fmt.Fprintln(cmd.OutOrStdout(), store.Path())
 				return nil
 			},
 		},
@@ -168,10 +168,10 @@ func showConfig(w io.Writer, store *config.Store) error {
 	table(w, rows)
 
 	if _, err := store.Settings(); err != nil {
-		fmt.Fprintln(w)
+		_, _ = fmt.Fprintln(w)
 		warn(w, err.Error())
 	}
-	fmt.Fprintln(w)
+	_, _ = fmt.Fprintln(w)
 	return nil
 }
 
@@ -311,7 +311,7 @@ func newResetCmd(g *globals) *cobra.Command {
 					return errors.New(i18n.T("pass --yes to reset without a prompt"))
 				}
 				question := i18n.T("Delete %s and the PIN stored in the %s? Exported files are kept. [y/N]", shortHome(store.Path()), config.KeychainName())
-				fmt.Fprint(w, "  "+lipgloss.NewStyle().Foreground(accent).Render("?")+" "+question+" ")
+				_, _ = fmt.Fprint(w, "  "+lipgloss.NewStyle().Foreground(accent).Render("?")+" "+question+" ")
 				answer, _ := bufio.NewReader(os.Stdin).ReadString('\n')
 				switch strings.ToLower(strings.TrimSpace(answer)) {
 				case "y", "yes", "o", "oui":

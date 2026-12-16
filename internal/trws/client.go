@@ -46,6 +46,9 @@ type Client struct {
 // session is the value of the tr_session cookie obtained by logging in.
 func Dial(ctx context.Context, session string) (*Client, error) {
 	conn, resp, err := websocket.DefaultDialer.DialContext(ctx, endpoint, nil)
+	if resp != nil && resp.Body != nil {
+		_ = resp.Body.Close()
+	}
 	if err != nil {
 		if resp != nil {
 			return nil, fmt.Errorf("dial %s: %w (HTTP %d)", endpoint, err, resp.StatusCode)
@@ -62,15 +65,15 @@ func Dial(ctx context.Context, session string) (*Client, error) {
 		"clientVersion":   clientVersion,
 	})
 	if err != nil {
-		conn.Close()
+		_ = conn.Close()
 		return nil, err
 	}
 	if err := c.write("connect 31 " + string(hello)); err != nil {
-		conn.Close()
+		_ = conn.Close()
 		return nil, fmt.Errorf("handshake: %w", err)
 	}
 	if _, err := c.readRaw(ctx); err != nil {
-		conn.Close()
+		_ = conn.Close()
 		return nil, fmt.Errorf("handshake: %w", err)
 	}
 	return c, nil

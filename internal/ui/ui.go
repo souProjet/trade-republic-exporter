@@ -69,7 +69,7 @@ func (u *UI) paint(style, s string) string {
 }
 
 func (u *UI) printf(format string, args ...any) {
-	fmt.Fprintf(u.out, format, args...)
+	_, _ = fmt.Fprintf(u.out, format, args...)
 }
 
 // Title prints the program banner.

@@ -61,7 +61,7 @@ func Run(ctx context.Context, opts Options, r report.Reporter) error {
 		dialTask.Fail(err)
 		return err
 	}
-	defer client.Close()
+	defer func() { _ = client.Close() }()
 	dialTask.Done(i18n.T("connected"))
 
 	accounts := discoverAccounts(ctx, client, r)

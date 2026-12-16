@@ -32,10 +32,10 @@ func Run(ctx context.Context, version string, info [][2]string, job Job) (Result
 	program := tea.NewProgram(newModel(version, info, cancel))
 	reporter := &teaReporter{ctx: ctx, send: program.Send}
 
-	finished := make(chan error, 1)
+	finished := make(chan struct{}, 1)
 	go func() {
 		err := job(ctx, reporter)
-		finished <- err
+		close(finished)
 		program.Send(doneMsg{err: err})
 	}()
 

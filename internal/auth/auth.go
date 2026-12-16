@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strings"
 	"time"
 )
@@ -70,7 +71,7 @@ func (c *Client) Start(ctx context.Context, phone, pin string) (*Process, error)
 
 // Resend asks Trade Republic to send the two-factor code by SMS.
 func (p *Process) Resend(ctx context.Context) error {
-	_, err := p.client.do(ctx, http.MethodPost, "/api/v1/auth/web/login/"+p.ID+"/resend", nil)
+	_, err := p.client.do(ctx, http.MethodPost, "/api/v1/auth/web/login/"+url.PathEscape(p.ID)+"/resend", nil)
 	if err != nil {
 		return fmt.Errorf("resend code: %w", err)
 	}
@@ -80,7 +81,7 @@ func (p *Process) Resend(ctx context.Context) error {
 // Verify submits the two-factor code and returns the session token.
 func (p *Process) Verify(ctx context.Context, code string) (string, error) {
 	req, err := p.client.request(ctx, http.MethodPost,
-		fmt.Sprintf("/api/v1/auth/web/login/%s/%s", p.ID, code), nil)
+		fmt.Sprintf("/api/v1/auth/web/login/%s/%s", url.PathEscape(p.ID), url.PathEscape(code)), nil)
 	if err != nil {
 		return "", err
 	}
@@ -89,7 +90,7 @@ func (p *Process) Verify(ctx context.Context, code string) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("verify code: %w", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	body, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<16))
 
 	if resp.StatusCode != http.StatusOK {
@@ -135,7 +136,7 @@ func (c *Client) do(ctx context.Context, method, path string, body []byte) ([]by
 	if err != nil {
 		return nil, err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	raw, err := io.ReadAll(io.LimitReader(resp.Body, 1<<16))
 	if err != nil {

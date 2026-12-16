@@ -15,12 +15,11 @@ var (
 	accent = lipgloss.Color("#8B7CF6")
 	green  = lipgloss.Color("#3FB950")
 	yellow = lipgloss.Color("#D29922")
-	red    = lipgloss.Color("#F85149")
 	muted  = lipgloss.Color("#8B949E")
 )
 
 func line(w io.Writer, mark lipgloss.Style, symbol, msg string) {
-	lipgloss.Fprintln(w, "  "+mark.Render(symbol)+" "+msg)
+	_, _ = lipgloss.Fprintln(w, "  "+mark.Render(symbol)+" "+msg)
 }
 
 func success(w io.Writer, msg string) { line(w, lipgloss.NewStyle().Foreground(green), "✓", msg) }
@@ -52,7 +51,7 @@ func table(w io.Writer, rows [][]string) {
 				b.WriteString(rest.Render(cell) + pad)
 			}
 		}
-		lipgloss.Fprintln(w, b.String())
+		_, _ = lipgloss.Fprintln(w, b.String())
 	}
 }
 
@@ -61,5 +60,5 @@ func heading(w io.Writer, title, sub string) {
 	if sub != "" {
 		brand += "  " + lipgloss.NewStyle().Foreground(muted).Render(sub)
 	}
-	lipgloss.Fprintln(w, "\n  "+brand+"\n")
+	_, _ = lipgloss.Fprintln(w, "\n  "+brand+"\n")
 }
