@@ -6,7 +6,7 @@ Report anything that could expose credentials or exported data privately, not
 in a public issue:
 
 - GitHub: open a [private security advisory](https://github.com/souProjet/trade-republic-exporter/security/advisories/new)
-- Email: swann.bougouin@splaze.fr
+- Email: soubougouin@gmail.com
 
 Please include the version, the platform and the steps to reproduce. Expect a
 first answer within a few days. This is a side project, not a product with an

@@ -24,7 +24,7 @@ cash balances, transactions, the activity log, savings plans and open orders.
 
 Download a binary for macOS, Linux or Windows from the
 [latest release](https://github.com/souProjet/trade-republic-exporter/releases/latest),
-or install with Go 1.25 or newer:
+or install with Go 1.26 or newer:
 
 ```bash
 go install github.com/souProjet/trade-republic-exporter/cmd/tr-export@latest
@@ -203,6 +203,8 @@ make help     # every target
 | `internal/report` | Contract between the pipeline and both interfaces |
 | `internal/app` | Pipeline: sign in, discover accounts, export the datasets |
 | `internal/config` | Settings file, keychain, environment |
+| `internal/device` | Stable device identity generation |
+| `internal/i18n` | English and French localization catalog |
 | `internal/trws` | WebSocket protocol and subscriptions |
 | `internal/auth` | Web login and two-factor flow |
 | `internal/waf` | AWS WAF challenge in headless Chrome |

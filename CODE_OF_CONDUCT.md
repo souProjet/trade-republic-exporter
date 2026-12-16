@@ -32,7 +32,7 @@ Maintainers are responsible for clarifying and enforcing these standards, and
 may remove, edit or reject comments, commits, code, issues and other
 contributions that do not align with this Code of Conduct.
 
-Report unacceptable behavior to swann.bougouin@splaze.fr. All complaints will
+Report unacceptable behavior to soubougouin@gmail.com. All complaints will
 be reviewed and investigated promptly and fairly, and the reporter's privacy
 will be respected.
 

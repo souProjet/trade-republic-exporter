@@ -26,7 +26,7 @@ les plans d'investissement et les ordres en cours.
 
 Téléchargez un binaire macOS, Linux ou Windows depuis la
 [dernière release](https://github.com/souProjet/trade-republic-exporter/releases/latest),
-ou installez avec Go 1.25 ou plus récent :
+ou installez avec Go 1.26 ou plus récent :
 
 ```bash
 go install github.com/souProjet/trade-republic-exporter/cmd/tr-export@latest
@@ -209,6 +209,8 @@ make help     # toutes les cibles
 | `internal/report` | Contrat entre le pipeline et les deux interfaces |
 | `internal/app` | Pipeline : connexion, découverte des comptes, export |
 | `internal/config` | Fichier de réglages, trousseau, environnement |
+| `internal/device` | Génération de l'identité d'appareil |
+| `internal/i18n` | Catalogue de traductions anglais et français |
 | `internal/trws` | Protocole WebSocket et souscriptions |
 | `internal/auth` | Connexion web et 2FA |
 | `internal/waf` | Challenge AWS WAF dans Chrome headless |
